@@ -1,0 +1,61 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  .font-mono, .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  body {
+    background-color: #f7f4eb;
+    color: #28323c;
+    @apply antialiased dark:bg-[#12161B] dark:text-[#EDF1F5];
+  }
+}
+
+/* Warm Pearl Ivory (#F7F4EB) canvas with subtle slate-blue & mist depth */
+.skillswap-canvas-bg {
+  background-color: #f7f4eb;
+  background-image:
+    radial-gradient(ellipse 70% 48% at 76% -6%, rgba(82, 107, 130, 0.085), transparent 65%),
+    radial-gradient(ellipse 60% 45% at 10% 96%, rgba(220, 229, 234, 0.45), transparent 62%);
+}
+
+html.dark .skillswap-canvas-bg {
+  background-color: #12161b;
+  background-image:
+    radial-gradient(ellipse 70% 48% at 76% -6%, rgba(122, 151, 178, 0.12), transparent 65%),
+    radial-gradient(ellipse 60% 45% at 10% 96%, rgba(41, 50, 61, 0.35), transparent 62%);
+}
+
+.skillswap-dot-field {
+  background-image: radial-gradient(rgba(82, 107, 130, 0.09) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 30%, transparent 100%);
+}
+
+html.dark .skillswap-dot-field {
+  background-image: radial-gradient(rgba(156, 168, 180, 0.09) 1px, transparent 1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
