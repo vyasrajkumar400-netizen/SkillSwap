@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   BookOpen,
   Briefcase,
@@ -65,6 +65,21 @@ export function AppShell({
 }: AppShellProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [resetConfirmOpen, setResetConfirmOpen] = useState(false);
+  const [hasZipBundle, setHasZipBundle] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || window.location.protocol === 'file:') {
+      return;
+    }
+    fetch('/skillswap-github-vercel.zip', { method: 'HEAD' })
+      .then((res) => {
+        const ct = res.headers.get('content-type') ?? '';
+        if (res.ok && ct.includes('zip')) {
+          setHasZipBundle(true);
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   const wallet = calculateWalletSummary(
     activeMember.id,
@@ -140,15 +155,25 @@ export function AppShell({
               <span>{darkMode ? 'Light Appearance' : 'Dark Appearance'}</span>
             </span>
           </button>
-          {typeof window !== 'undefined' && window.location.protocol !== 'file:' && (
-            <a
-              href="/skillswap-standalone.html"
-              download="SkillSwap.html"
-              className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium text-[#526B82] hover:bg-[#E8EDF1] hover:text-[#28323C] dark:text-[#A3BFD6] dark:hover:bg-[#202730] dark:hover:text-[#EDF1F5] transition-colors"
-            >
-              <Download className="h-3.5 w-3.5" />
-              <span>Download App (.html)</span>
-            </a>
+          {hasZipBundle && (
+            <>
+              <a
+                href="/skillswap-github-vercel.zip"
+                download="SkillSwap-GitHub-Vercel.zip"
+                className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium text-[#526B82] hover:bg-[#E8EDF1] hover:text-[#28323C] dark:text-[#A3BFD6] dark:hover:bg-[#202730] dark:hover:text-[#EDF1F5] transition-colors"
+              >
+                <Download className="h-3.5 w-3.5" />
+                <span>Download Source (.zip)</span>
+              </a>
+              <a
+                href="/skillswap-standalone.html"
+                download="SkillSwap.html"
+                className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium text-[#687580] hover:bg-[#E8EDF1] hover:text-[#28323C] dark:text-[#9CA8B4] dark:hover:bg-[#202730] dark:hover:text-[#EDF1F5] transition-colors"
+              >
+                <Download className="h-3.5 w-3.5" />
+                <span>Download App (.html)</span>
+              </a>
+            </>
           )}
           <button
             type="button"
@@ -251,16 +276,27 @@ export function AppShell({
                 {darkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
                 <span>{darkMode ? 'Light Appearance' : 'Dark Appearance'}</span>
               </button>
-              {typeof window !== 'undefined' && window.location.protocol !== 'file:' && (
-                <a
-                  href="/skillswap-standalone.html"
-                  download="SkillSwap.html"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-[#526B82] hover:bg-[#E8EDF1] dark:text-[#A3BFD6] dark:hover:bg-[#202730]"
-                >
-                  <Download className="h-4 w-4" />
-                  <span>Download App (.html)</span>
-                </a>
+              {hasZipBundle && (
+                <>
+                  <a
+                    href="/skillswap-github-vercel.zip"
+                    download="SkillSwap-GitHub-Vercel.zip"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-[#526B82] hover:bg-[#E8EDF1] dark:text-[#A3BFD6] dark:hover:bg-[#202730]"
+                  >
+                    <Download className="h-4 w-4" />
+                    <span>Download Source (.zip)</span>
+                  </a>
+                  <a
+                    href="/skillswap-standalone.html"
+                    download="SkillSwap.html"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-[#687580] hover:bg-[#E8EDF1] dark:text-[#9CA8B4] dark:hover:bg-[#202730]"
+                  >
+                    <Download className="h-4 w-4" />
+                    <span>Download App (.html)</span>
+                  </a>
+                </>
               )}
               <button
                 type="button"
